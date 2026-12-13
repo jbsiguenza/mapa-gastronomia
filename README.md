@@ -15,6 +15,8 @@ Es un proyecto personal para aprender programación, Git y GitHub desde cero. Lo
 3. **Mapa**: los botones se sustituyen por un mapa SVG de España.
 4. **Diseño**: mapa y platos uno al lado del otro, y diseño adaptado al móvil.
 5. **Banderas**: cada comunidad muestra su bandera.
+6. **Carta de restaurante**: los platos se agrupan en entrantes, principales y postres, cada uno con su descripción.
+7. **Fotos**: al pulsar un plato se abre su foto, con el crédito a su autor.
 
 ## Cómo verlo en tu ordenador
 
@@ -34,6 +36,7 @@ Después abre `http://localhost:8000` en el navegador. Para apagar el servidor, 
 | `datos.js` | Los platos típicos de cada comunidad. **Para añadir o cambiar platos, solo hay que tocar este archivo** |
 | `mapa.js` | El contorno de cada comunidad en formato SVG (generado a partir de datos geográficos) |
 | `banderas.js` | Dónde va cada bandera en el mapa y de dónde viene cada imagen |
+| `fotos.js` | La foto de cada plato: dirección, autor y licencia |
 | `banderas/` | Las imágenes de las banderas |
 | `docs/` | Imágenes para este README |
 
@@ -41,3 +44,4 @@ Después abre `http://localhost:8000` en el navegador. Para apagar el servidor, 
 
 - **Mapa**: © [Instituto Geográfico Nacional](https://www.ign.es/) (IGN), licencia CC BY 4.0, a través del proyecto [es-atlas](https://github.com/martgnz/es-atlas).
 - **Banderas**: [Wikimedia Commons](https://commons.wikimedia.org/). El origen y la licencia de cada una están en `banderas.js` y al pie de la web.
+- **Fotos de los platos**: [Wikimedia Commons](https://commons.wikimedia.org/), de muchos fotógrafos distintos. El autor y la licencia de cada foto están en `fotos.js` y aparecen en la web junto a cada foto.

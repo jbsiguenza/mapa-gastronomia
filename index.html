@@ -123,7 +123,94 @@
       padding-bottom: 6px;
     }
     .plato {
-      margin: 12px 0;
+      margin: 6px -10px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;   /* la manita: indica que se puede pulsar */
+    }
+    .plato:hover {
+      background: #f6ecd9;
+    }
+    .aviso-fotos {
+      font-size: 12px;
+      color: #9a8a6a;
+      font-style: italic;
+      margin: 4px 0 0;
+    }
+
+    /* ----- La ventana de la foto ----- */
+    /* El fondo oscuro que cubre toda la página */
+    #ventana-foto {
+      display: none;   /* escondida hasta que se pulse un plato */
+      position: fixed;
+      inset: 0;   /* ocupa toda la pantalla */
+      background: rgba(0, 0, 0, 0.7);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10;   /* por encima de todo lo demás */
+    }
+    #ventana-foto.abierta {
+      display: flex;
+    }
+    /* La tarjeta blanca con la foto */
+    .ventana-contenido {
+      position: relative;
+      background: #fffdf7;
+      max-width: 640px;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      text-align: center;
+    }
+    .ventana-contenido img {
+      display: block;
+      width: 100%;
+      max-height: 65vh;
+      object-fit: cover;   /* la foto llena el hueco sin deformarse */
+    }
+    .sin-foto {
+      padding: 60px 20px;
+      background: #f6ecd9;
+      color: #9a8a6a;
+      font-style: italic;
+    }
+    .ventana-texto {
+      padding: 14px 20px 16px;
+    }
+    .ventana-texto h3 {
+      margin: 0;
+      color: #7b241c;
+      font-size: 22px;
+    }
+    .ventana-texto p {
+      margin: 6px 0 0;
+      color: #777;
+      font-style: italic;
+    }
+    .credito-foto {
+      font-size: 11px;
+      font-family: sans-serif;
+      font-style: normal !important;
+      color: #aaa !important;
+      margin-top: 10px !important;
+    }
+    .credito-foto a {
+      color: #aaa;
+    }
+    .cerrar {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
     }
     .plato-nombre {
       font-size: 17px;
@@ -184,13 +271,28 @@
       <summary>Banderas: Wikimedia Commons (ver créditos)</summary>
       <ul id="creditos-banderas"></ul>
     </details>
+    <p>Fotos de los platos: Wikimedia Commons. El autor y la licencia de cada una aparecen junto a la foto.</p>
+  </div>
+
+  <!-- La ventana de la foto: escondida hasta que se pulsa un plato -->
+  <div id="ventana-foto">
+    <div class="ventana-contenido">
+      <button class="cerrar" aria-label="Cerrar">✕</button>
+      <div id="ventana-imagen"></div>
+      <div class="ventana-texto">
+        <h3 id="ventana-nombre"></h3>
+        <p id="ventana-descripcion"></p>
+        <p class="credito-foto" id="ventana-credito"></p>
+      </div>
+    </div>
   </div>
 
   <!-- ===== PARTE 3: COMPORTAMIENTO (JavaScript) — qué pasa al pulsar ===== -->
-  <!-- Primero cargamos los datos: los platos y las formas del mapa... -->
+  <!-- Primero cargamos los datos: los platos, las formas del mapa, las banderas y las fotos... -->
   <script src="datos.js"></script>
   <script src="mapa.js"></script>
   <script src="banderas.js"></script>
+  <script src="fotos.js"></script>
 
   <!-- ...y después el código que los usa. -->
   <script>
@@ -285,7 +387,7 @@
         return;
       }
 
-      let html = titulo(comunidad);
+      let html = titulo(comunidad) + "<p class='aviso-fotos'>📷 Pulsa un plato para ver su foto</p>";
 
       // Por cada sección (entrantes, principales, postres)...
       for (const seccion of secciones) {
@@ -301,8 +403,9 @@
 
         html = html + "<div class='seccion'>" + seccion.titulo + "</div>";
         for (const plato of platosDeLaSeccion) {
+          // data-nombre guarda el nombre del plato "pegado" a su caja, para saber cuál se ha pulsado.
           html = html +
-            "<div class='plato'>" +
+            "<div class='plato' data-nombre='" + plato.nombre + "'>" +
               "<div class='plato-nombre'>" + plato.nombre + "</div>" +
               "<div class='plato-descripcion'>" + plato.descripcion + "</div>" +
             "</div>";
@@ -311,7 +414,60 @@
 
       document.getElementById("resultado").innerHTML = html;
       document.getElementById("resultado").scrollTop = 0;   // volver arriba de la carta
+      comunidadActual = comunidad;
     }
+
+    // ----- La ventana de la foto -----
+
+    // Recordamos qué comunidad está abierta, para encontrar la descripción del plato.
+    let comunidadActual = null;
+    const ventana = document.getElementById("ventana-foto");
+
+    // Al pulsar en cualquier sitio de la carta, miramos si ha sido sobre un plato.
+    document.getElementById("resultado").onclick = function (evento) {
+      const cajaPlato = evento.target.closest(".plato");
+      if (cajaPlato) {
+        abrirFoto(cajaPlato.dataset.nombre);
+      }
+    };
+
+    function abrirFoto(nombre) {
+      const plato = gastronomia[comunidadActual].find(function (p) {
+        return p.nombre === nombre;
+      });
+      const foto = fotos[nombre];
+
+      // La imagen, o un aviso si este plato todavía no tiene foto.
+      if (foto) {
+        document.getElementById("ventana-imagen").innerHTML = "<img src='" + foto.url + "' alt='" + nombre + "'>";
+        document.getElementById("ventana-credito").innerHTML =
+          "Foto: " + foto.autor + " · " + foto.licencia + " · <a href='" + foto.fuente + "' target='_blank'>Wikimedia Commons</a>";
+      } else {
+        document.getElementById("ventana-imagen").innerHTML = "<div class='sin-foto'>📷 Sin foto todavía</div>";
+        document.getElementById("ventana-credito").innerHTML = "";
+      }
+
+      document.getElementById("ventana-nombre").textContent = nombre;
+      document.getElementById("ventana-descripcion").textContent = plato.descripcion;
+      ventana.classList.add("abierta");
+    }
+
+    function cerrarFoto() {
+      ventana.classList.remove("abierta");
+    }
+
+    // Tres formas de cerrar: la ✕, pulsar en el fondo oscuro, o la tecla Escape.
+    document.querySelector(".cerrar").onclick = cerrarFoto;
+    ventana.onclick = function (evento) {
+      if (evento.target === ventana) {
+        cerrarFoto();
+      }
+    };
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape") {
+        cerrarFoto();
+      }
+    });
   </script>
 
 </body>

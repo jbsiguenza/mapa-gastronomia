@@ -16,31 +16,46 @@
       color: #333;
     }
     h1 { text-align: center; }
-    .botones {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
+
+    /* El mapa ocupa todo el ancho disponible */
+    #mapa {
+      width: 100%;
+      height: auto;
     }
-    button {
-      padding: 8px 14px;
-      font-size: 15px;
-      border: 1px solid #c0392b;
-      border-radius: 20px;
-      background: white;
-      color: #c0392b;
+
+    /* Cada comunidad del mapa */
+    .comunidad {
+      fill: #f5d9c8;
+      stroke: white;
+      stroke-width: 1;
       cursor: pointer;
     }
-    button:hover {
-      background: #c0392b;
-      color: white;
+    .comunidad:hover {
+      fill: #e59a7a;
     }
+    .comunidad.seleccionada {
+      fill: #c0392b;
+    }
+
+    /* El recuadro que rodea a las Islas Canarias */
+    .caja-canarias {
+      fill: none;
+      stroke: #bbb;
+      stroke-dasharray: 4 4;
+    }
+
     #resultado {
-      margin-top: 32px;
+      margin-top: 24px;
       padding: 20px;
       background: white;
       border-radius: 12px;
       min-height: 80px;
+    }
+    .creditos {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #999;
+      text-align: center;
     }
   </style>
 </head>
@@ -48,34 +63,71 @@
 
   <!-- ===== PARTE 2: CONTENIDO (HTML) — qué hay en la página ===== -->
   <h1>🍽️ Gastronomía de España</h1>
-  <p style="text-align: center;">Pulsa una comunidad autónoma para ver sus platos típicos.</p>
+  <p style="text-align: center;">Pulsa una comunidad autónoma en el mapa para ver sus platos típicos.</p>
 
-  <!-- Los botones ya no se escriben a mano: el código los crea aquí dentro. -->
-  <div class="botones" id="botones"></div>
+  <!-- El mapa: un dibujo SVG vacío que el código rellena con las comunidades -->
+  <svg id="mapa"></svg>
 
   <div id="resultado">Aquí aparecerán los platos típicos.</div>
 
+  <p class="creditos">Mapa: © Instituto Geográfico Nacional (IGN), CC BY 4.0, vía es-atlas.</p>
+
   <!-- ===== PARTE 3: COMPORTAMIENTO (JavaScript) — qué pasa al pulsar ===== -->
-  <!-- Primero cargamos los datos desde su propio archivo... -->
+  <!-- Primero cargamos los datos: los platos y las formas del mapa... -->
   <script src="datos.js"></script>
+  <script src="mapa.js"></script>
 
   <!-- ...y después el código que los usa. -->
   <script>
-    // Crear un botón por cada comunidad que haya en los datos.
-    const contenedor = document.getElementById("botones");
+    // Las piezas de un SVG se crean con esta "dirección" especial.
+    const SVG = "http://www.w3.org/2000/svg";
+    const mapa = document.getElementById("mapa");
+    mapa.setAttribute("viewBox", tamanoMapa);
 
-    for (const comunidad in gastronomia) {
-      const boton = document.createElement("button");
-      boton.textContent = comunidad;
-      boton.onclick = function () {
+    // Dibujar el recuadro de las Canarias.
+    const caja = document.createElementNS(SVG, "rect");
+    caja.setAttribute("x", cajaCanarias.x);
+    caja.setAttribute("y", cajaCanarias.y);
+    caja.setAttribute("width", cajaCanarias.ancho);
+    caja.setAttribute("height", cajaCanarias.alto);
+    caja.setAttribute("class", "caja-canarias");
+    mapa.appendChild(caja);
+
+    // Dibujar una forma por cada comunidad que haya en el mapa.
+    for (const comunidad in formasMapa) {
+      const forma = document.createElementNS(SVG, "path");
+      forma.setAttribute("d", formasMapa[comunidad]);
+      forma.setAttribute("class", "comunidad");
+
+      // Al dejar el ratón encima, aparece el nombre.
+      const nombre = document.createElementNS(SVG, "title");
+      nombre.textContent = comunidad;
+      forma.appendChild(nombre);
+
+      forma.onclick = function () {
+        // Quitar el color de la comunidad que estaba seleccionada...
+        const anterior = document.querySelector(".seleccionada");
+        if (anterior) {
+          anterior.classList.remove("seleccionada");
+        }
+        // ...y pintar la que acabamos de pulsar.
+        forma.classList.add("seleccionada");
         mostrar(comunidad);
       };
-      contenedor.appendChild(boton);
+
+      mapa.appendChild(forma);
     }
 
-    // La función: se ejecuta cada vez que pulsas un botón.
+    // La función: se ejecuta cada vez que pulsas una comunidad.
     function mostrar(comunidad) {
       const platos = gastronomia[comunidad];
+
+      // Si no hay platos apuntados para esta comunidad, lo decimos.
+      if (!platos) {
+        document.getElementById("resultado").innerHTML =
+          "<h2>" + comunidad + "</h2><p>Todavía no hay platos apuntados. ¡Añádelos en datos.js!</p>";
+        return;
+      }
 
       let html = "<h2>" + comunidad + "</h2><ul>";
       for (const plato of platos) {

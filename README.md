@@ -32,7 +32,9 @@ Después abre `http://localhost:8000` en el navegador. Para apagar el servidor, 
 
 | Archivo | Qué contiene |
 |---|---|
-| `index.html` | La página: estructura (HTML), estilo (CSS) y comportamiento (JavaScript) |
+| `index.html` | La página: su estructura (HTML). Es el punto de entrada, y carga todos los demás archivos |
+| `estilos.css` | El estilo (CSS): colores, tipografías, la carta, la ventana de la foto, el diseño para móvil |
+| `app.js` | El comportamiento (JavaScript): dibuja el mapa, monta la carta y abre las fotos |
 | `datos.js` | Los platos típicos de cada comunidad. **Para añadir o cambiar platos, solo hay que tocar este archivo** |
 | `mapa.js` | El contorno de cada comunidad en formato SVG (generado a partir de datos geográficos) |
 | `banderas.js` | Dónde va cada bandera en el mapa y de dónde viene cada imagen |

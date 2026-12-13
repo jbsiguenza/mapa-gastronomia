@@ -64,6 +64,21 @@
       stroke-dasharray: 4 4;
     }
 
+    /* Las banderas del mapa: con sombrita, y sin "tapar" los clics
+       (el clic atraviesa la bandera y llega a la comunidad de debajo) */
+    .bandera {
+      pointer-events: none;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+    }
+
+    /* La bandera pequeña junto al nombre, en la tarjeta de platos */
+    .bandera-titulo {
+      height: 0.9em;
+      margin-right: 8px;
+      vertical-align: baseline;
+      box-shadow: 0 0 0 1px #ddd;
+    }
+
     #resultado {
       flex: 1;   /* ...y la tarjeta de platos, 1 parte */
       position: sticky;   /* se queda a la vista al bajar */
@@ -133,12 +148,19 @@
     </div>
   </div>
 
-  <p class="creditos">Mapa: © Instituto Geográfico Nacional (IGN), CC BY 4.0, vía es-atlas.</p>
+  <div class="creditos">
+    <p>Mapa: © Instituto Geográfico Nacional (IGN), CC BY 4.0, vía es-atlas.</p>
+    <details>
+      <summary>Banderas: Wikimedia Commons (ver créditos)</summary>
+      <ul id="creditos-banderas"></ul>
+    </details>
+  </div>
 
   <!-- ===== PARTE 3: COMPORTAMIENTO (JavaScript) — qué pasa al pulsar ===== -->
   <!-- Primero cargamos los datos: los platos y las formas del mapa... -->
   <script src="datos.js"></script>
   <script src="mapa.js"></script>
+  <script src="banderas.js"></script>
 
   <!-- ...y después el código que los usa. -->
   <script>
@@ -181,6 +203,40 @@
       mapa.appendChild(forma);
     }
 
+    // Dibujar las banderas DESPUÉS de las formas, para que queden encima.
+    for (const comunidad in banderas) {
+      const datosBandera = banderas[comunidad];
+      if (datosBandera.x === undefined) {
+        continue;   // Ceuta y Melilla son demasiado pequeñas para llevar bandera en el mapa
+      }
+      const imagen = document.createElementNS(SVG, "image");
+      imagen.setAttribute("href", datosBandera.imagen);
+      imagen.setAttribute("x", datosBandera.x);
+      imagen.setAttribute("y", datosBandera.y);
+      imagen.setAttribute("width", datosBandera.ancho);
+      imagen.setAttribute("height", datosBandera.alto);
+      imagen.setAttribute("preserveAspectRatio", "none");
+      imagen.setAttribute("class", "bandera");
+      mapa.appendChild(imagen);
+    }
+
+    // Créditos de las banderas: una lista con la licencia y el origen de cada una.
+    let listaCreditos = "";
+    for (const comunidad in banderas) {
+      listaCreditos = listaCreditos + "<li>" + comunidad + ": <a href='" + banderas[comunidad].fuente +
+        "' target='_blank'>Wikimedia Commons</a> (" + banderas[comunidad].licencia + ")</li>";
+    }
+    document.getElementById("creditos-banderas").innerHTML = listaCreditos;
+
+    // El título de la tarjeta: la bandera pequeña y el nombre de la comunidad.
+    function titulo(comunidad) {
+      let html = "<h2>";
+      if (banderas[comunidad]) {
+        html = html + "<img class='bandera-titulo' src='" + banderas[comunidad].imagen + "' alt=''>";
+      }
+      return html + comunidad + "</h2>";
+    }
+
     // La función: se ejecuta cada vez que pulsas una comunidad.
     function mostrar(comunidad) {
       const platos = gastronomia[comunidad];
@@ -188,11 +244,11 @@
       // Si no hay platos apuntados para esta comunidad, lo decimos.
       if (!platos) {
         document.getElementById("resultado").innerHTML =
-          "<h2>" + comunidad + "</h2><p>Todavía no hay platos apuntados. ¡Añádelos en datos.js!</p>";
+          titulo(comunidad) + "<p>Todavía no hay platos apuntados. ¡Añádelos en datos.js!</p>";
         return;
       }
 
-      let html = "<h2>" + comunidad + "</h2><ul>";
+      let html = titulo(comunidad) + "<ul>";
       for (const plato of platos) {
         html = html + "<li>" + plato + "</li>";
       }

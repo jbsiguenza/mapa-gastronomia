@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gastronomía de España</title>
+
+  <!-- ===== PARTE 1: ESTILO (CSS) — cómo se ve ===== -->
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #fdf8f0;
+      color: #333;
+    }
+    h1 { text-align: center; }
+    .botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    button {
+      padding: 8px 14px;
+      font-size: 15px;
+      border: 1px solid #c0392b;
+      border-radius: 20px;
+      background: white;
+      color: #c0392b;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #c0392b;
+      color: white;
+    }
+    #resultado {
+      margin-top: 32px;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      min-height: 80px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== PARTE 2: CONTENIDO (HTML) — qué hay en la página ===== -->
+  <h1>🍽️ Gastronomía de España</h1>
+  <p style="text-align: center;">Pulsa una comunidad autónoma para ver sus platos típicos.</p>
+
+  <div class="botones">
+    <button onclick="mostrar('Andalucía')">Andalucía</button>
+    <button onclick="mostrar('Aragón')">Aragón</button>
+    <button onclick="mostrar('Asturias')">Asturias</button>
+    <button onclick="mostrar('Islas Baleares')">Islas Baleares</button>
+    <button onclick="mostrar('Canarias')">Canarias</button>
+    <button onclick="mostrar('Cantabria')">Cantabria</button>
+    <button onclick="mostrar('Castilla-La Mancha')">Castilla-La Mancha</button>
+    <button onclick="mostrar('Castilla y León')">Castilla y León</button>
+    <button onclick="mostrar('Cataluña')">Cataluña</button>
+    <button onclick="mostrar('Comunidad Valenciana')">Comunidad Valenciana</button>
+    <button onclick="mostrar('Extremadura')">Extremadura</button>
+    <button onclick="mostrar('Galicia')">Galicia</button>
+    <button onclick="mostrar('Comunidad de Madrid')">Comunidad de Madrid</button>
+    <button onclick="mostrar('Región de Murcia')">Región de Murcia</button>
+    <button onclick="mostrar('Navarra')">Navarra</button>
+    <button onclick="mostrar('País Vasco')">País Vasco</button>
+    <button onclick="mostrar('La Rioja')">La Rioja</button>
+  </div>
+
+  <div id="resultado">Aquí aparecerán los platos típicos.</div>
+
+  <!-- ===== PARTE 3: COMPORTAMIENTO (JavaScript) — qué pasa al pulsar ===== -->
+  <script>
+    // Los datos: para cada comunidad, una lista de platos típicos.
+    const gastronomia = {
+      "Andalucía": ["Gazpacho", "Salmorejo", "Pescaíto frito", "Jamón ibérico"],
+      "Aragón": ["Ternasco de Aragón", "Migas", "Borrajas", "Frutas de Aragón"],
+      "Asturias": ["Fabada asturiana", "Cachopo", "Queso de Cabrales", "Arroz con leche"],
+      "Islas Baleares": ["Ensaimada", "Sobrasada", "Tumbet", "Caldereta de langosta"],
+      "Canarias": ["Papas arrugadas con mojo", "Gofio", "Sancocho canario", "Queso majorero"],
+      "Cantabria": ["Cocido montañés", "Sobaos pasiegos", "Quesada pasiega", "Anchoas de Santoña"],
+      "Castilla-La Mancha": ["Pisto manchego", "Gachas", "Queso manchego", "Mazapán de Toledo"],
+      "Castilla y León": ["Lechazo asado", "Cochinillo de Segovia", "Morcilla de Burgos", "Cecina de León"],
+      "Cataluña": ["Pa amb tomàquet", "Escalivada", "Calçots con salsa romesco", "Crema catalana"],
+      "Comunidad Valenciana": ["Paella valenciana", "All i pebre", "Horchata con fartons", "Turrón de Jijona"],
+      "Extremadura": ["Migas extremeñas", "Torta del Casar", "Caldereta de cordero", "Jamón ibérico"],
+      "Galicia": ["Pulpo á feira", "Empanada gallega", "Lacón con grelos", "Tarta de Santiago"],
+      "Comunidad de Madrid": ["Cocido madrileño", "Bocadillo de calamares", "Callos a la madrileña", "Churros con chocolate"],
+      "Región de Murcia": ["Zarangollo", "Pastel de carne", "Caldero del Mar Menor", "Michirones"],
+      "Navarra": ["Pimientos del piquillo", "Menestra de verduras", "Chistorra", "Cuajada"],
+      "País Vasco": ["Bacalao al pil-pil", "Marmitako", "Pintxos", "Txangurro"],
+      "La Rioja": ["Patatas a la riojana", "Pimientos rellenos", "Chuletillas al sarmiento", "Peras al vino"]
+    };
+
+    // La función: se ejecuta cada vez que pulsas un botón.
+    function mostrar(comunidad) {
+      const platos = gastronomia[comunidad];
+
+      let html = "<h2>" + comunidad + "</h2><ul>";
+      for (const plato of platos) {
+        html = html + "<li>" + plato + "</li>";
+      }
+      html = html + "</ul>";
+
+      document.getElementById("resultado").innerHTML = html;
+    }
+  </script>
+
+</body>
+</html>

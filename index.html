@@ -4,20 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gastronomía de España</title>
+  <!-- Icono de la pestaña: un emoji, sin necesidad de archivo -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
 
   <!-- ===== PARTE 1: ESTILO (CSS) — cómo se ve ===== -->
   <style>
     body {
       font-family: sans-serif;
-      max-width: 800px;
-      margin: 40px auto;
+      max-width: 1100px;
+      margin: 32px auto;
       padding: 0 16px;
       background: #fdf8f0;
       color: #333;
     }
-    h1 { text-align: center; }
+    h1 {
+      text-align: center;
+      color: #c0392b;
+      margin-bottom: 4px;
+    }
+    .subtitulo {
+      text-align: center;
+      color: #777;
+      margin-top: 0;
+    }
 
-    /* El mapa ocupa todo el ancho disponible */
+    /* Mapa a la izquierda y platos a la derecha */
+    .contenido {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      margin-top: 24px;
+    }
+    .zona-mapa {
+      flex: 2;   /* el mapa ocupa 2 partes del ancho... */
+    }
     #mapa {
       width: 100%;
       height: auto;
@@ -45,11 +65,48 @@
     }
 
     #resultado {
-      margin-top: 24px;
-      padding: 20px;
+      flex: 1;   /* ...y la tarjeta de platos, 1 parte */
+      position: sticky;   /* se queda a la vista al bajar */
+      top: 16px;
+      padding: 20px 24px;
       background: white;
-      border-radius: 12px;
-      min-height: 80px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      min-height: 160px;
+    }
+    #resultado h2 {
+      margin-top: 0;
+      color: #c0392b;
+    }
+    #resultado ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    #resultado li {
+      padding: 10px 0;
+      border-bottom: 1px solid #f0e6dc;
+    }
+    #resultado li:last-child {
+      border-bottom: none;
+    }
+    #resultado li::before {
+      content: "🍴 ";
+    }
+    .pista {
+      color: #999;
+    }
+
+    /* En pantallas estrechas (móvil), uno debajo del otro */
+    @media (max-width: 700px) {
+      .contenido {
+        flex-direction: column;
+      }
+      #resultado {
+        position: static;
+        width: 100%;
+        box-sizing: border-box;
+      }
     }
     .creditos {
       margin-top: 24px;
@@ -63,12 +120,18 @@
 
   <!-- ===== PARTE 2: CONTENIDO (HTML) — qué hay en la página ===== -->
   <h1>🍽️ Gastronomía de España</h1>
-  <p style="text-align: center;">Pulsa una comunidad autónoma en el mapa para ver sus platos típicos.</p>
+  <p class="subtitulo">Pulsa una comunidad autónoma en el mapa para ver sus platos típicos.</p>
 
-  <!-- El mapa: un dibujo SVG vacío que el código rellena con las comunidades -->
-  <svg id="mapa"></svg>
+  <div class="contenido">
+    <!-- El mapa: un dibujo SVG vacío que el código rellena con las comunidades -->
+    <div class="zona-mapa">
+      <svg id="mapa"></svg>
+    </div>
 
-  <div id="resultado">Aquí aparecerán los platos típicos.</div>
+    <div id="resultado">
+      <p class="pista">👈 Elige una comunidad en el mapa.</p>
+    </div>
+  </div>
 
   <p class="creditos">Mapa: © Instituto Geográfico Nacional (IGN), CC BY 4.0, vía es-atlas.</p>
 

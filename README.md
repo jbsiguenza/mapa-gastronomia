@@ -1,0 +1,43 @@
+# 🍽️ Gastronomía de España
+
+Un mapa interactivo de España por comunidades autónomas: pulsa una comunidad y descubre sus platos típicos.
+
+**👉 [Ver la web publicada](https://jbsiguenza.github.io/mapa-gastronomia/)**
+
+![Captura del mapa, con Galicia seleccionada y sus platos típicos](docs/captura.png)
+
+## Sobre el proyecto
+
+Es un proyecto personal para aprender programación, Git y GitHub desde cero. Lo he construido por fases, cada una con su propio commit o Pull Request:
+
+1. **Botones**: un botón por comunidad que muestra su gastronomía.
+2. **Datos aparte**: los platos pasan a su propio archivo y los botones se crean solos.
+3. **Mapa**: los botones se sustituyen por un mapa SVG de España.
+4. **Diseño**: mapa y platos uno al lado del otro, y diseño adaptado al móvil.
+5. **Banderas**: cada comunidad muestra su bandera.
+
+## Cómo verlo en tu ordenador
+
+Descarga el proyecto y, dentro de su carpeta, arranca un servidor local:
+
+```bash
+python3 -m http.server 8000
+```
+
+Después abre `http://localhost:8000` en el navegador. Para apagar el servidor, pulsa `Ctrl + C` en la terminal.
+
+## Cómo está organizado
+
+| Archivo | Qué contiene |
+|---|---|
+| `index.html` | La página: estructura (HTML), estilo (CSS) y comportamiento (JavaScript) |
+| `datos.js` | Los platos típicos de cada comunidad. **Para añadir o cambiar platos, solo hay que tocar este archivo** |
+| `mapa.js` | El contorno de cada comunidad en formato SVG (generado a partir de datos geográficos) |
+| `banderas.js` | Dónde va cada bandera en el mapa y de dónde viene cada imagen |
+| `banderas/` | Las imágenes de las banderas |
+| `docs/` | Imágenes para este README |
+
+## Créditos
+
+- **Mapa**: © [Instituto Geográfico Nacional](https://www.ign.es/) (IGN), licencia CC BY 4.0, a través del proyecto [es-atlas](https://github.com/martgnz/es-atlas).
+- **Banderas**: [Wikimedia Commons](https://commons.wikimedia.org/). El origen y la licencia de cada una están en `banderas.js` y al pie de la web.

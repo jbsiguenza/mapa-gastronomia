@@ -50,50 +50,28 @@
   <h1>🍽️ Gastronomía de España</h1>
   <p style="text-align: center;">Pulsa una comunidad autónoma para ver sus platos típicos.</p>
 
-  <div class="botones">
-    <button onclick="mostrar('Andalucía')">Andalucía</button>
-    <button onclick="mostrar('Aragón')">Aragón</button>
-    <button onclick="mostrar('Asturias')">Asturias</button>
-    <button onclick="mostrar('Islas Baleares')">Islas Baleares</button>
-    <button onclick="mostrar('Canarias')">Canarias</button>
-    <button onclick="mostrar('Cantabria')">Cantabria</button>
-    <button onclick="mostrar('Castilla-La Mancha')">Castilla-La Mancha</button>
-    <button onclick="mostrar('Castilla y León')">Castilla y León</button>
-    <button onclick="mostrar('Cataluña')">Cataluña</button>
-    <button onclick="mostrar('Comunidad Valenciana')">Comunidad Valenciana</button>
-    <button onclick="mostrar('Extremadura')">Extremadura</button>
-    <button onclick="mostrar('Galicia')">Galicia</button>
-    <button onclick="mostrar('Comunidad de Madrid')">Comunidad de Madrid</button>
-    <button onclick="mostrar('Región de Murcia')">Región de Murcia</button>
-    <button onclick="mostrar('Navarra')">Navarra</button>
-    <button onclick="mostrar('País Vasco')">País Vasco</button>
-    <button onclick="mostrar('La Rioja')">La Rioja</button>
-  </div>
+  <!-- Los botones ya no se escriben a mano: el código los crea aquí dentro. -->
+  <div class="botones" id="botones"></div>
 
   <div id="resultado">Aquí aparecerán los platos típicos.</div>
 
   <!-- ===== PARTE 3: COMPORTAMIENTO (JavaScript) — qué pasa al pulsar ===== -->
+  <!-- Primero cargamos los datos desde su propio archivo... -->
+  <script src="datos.js"></script>
+
+  <!-- ...y después el código que los usa. -->
   <script>
-    // Los datos: para cada comunidad, una lista de platos típicos.
-    const gastronomia = {
-      "Andalucía": ["Gazpacho", "Salmorejo", "Pescaíto frito", "Jamón ibérico"],
-      "Aragón": ["Ternasco de Aragón", "Migas", "Borrajas", "Frutas de Aragón"],
-      "Asturias": ["Fabada asturiana", "Cachopo", "Queso de Cabrales", "Arroz con leche"],
-      "Islas Baleares": ["Ensaimada", "Sobrasada", "Tumbet", "Caldereta de langosta"],
-      "Canarias": ["Papas arrugadas con mojo", "Gofio", "Sancocho canario", "Queso majorero"],
-      "Cantabria": ["Cocido montañés", "Sobaos pasiegos", "Quesada pasiega", "Anchoas de Santoña"],
-      "Castilla-La Mancha": ["Pisto manchego", "Gachas", "Queso manchego", "Mazapán de Toledo"],
-      "Castilla y León": ["Lechazo asado", "Cochinillo de Segovia", "Morcilla de Burgos", "Cecina de León"],
-      "Cataluña": ["Pa amb tomàquet", "Escalivada", "Calçots con salsa romesco", "Crema catalana"],
-      "Comunidad Valenciana": ["Paella valenciana", "All i pebre", "Horchata con fartons", "Turrón de Jijona"],
-      "Extremadura": ["Migas extremeñas", "Torta del Casar", "Caldereta de cordero", "Jamón ibérico"],
-      "Galicia": ["Pulpo á feira", "Empanada gallega", "Lacón con grelos", "Tarta de Santiago"],
-      "Comunidad de Madrid": ["Cocido madrileño", "Bocadillo de calamares", "Callos a la madrileña", "Churros con chocolate"],
-      "Región de Murcia": ["Zarangollo", "Pastel de carne", "Caldero del Mar Menor", "Michirones"],
-      "Navarra": ["Pimientos del piquillo", "Menestra de verduras", "Chistorra", "Cuajada"],
-      "País Vasco": ["Bacalao al pil-pil", "Marmitako", "Pintxos", "Txangurro"],
-      "La Rioja": ["Patatas a la riojana", "Pimientos rellenos", "Chuletillas al sarmiento", "Peras al vino"]
-    };
+    // Crear un botón por cada comunidad que haya en los datos.
+    const contenedor = document.getElementById("botones");
+
+    for (const comunidad in gastronomia) {
+      const boton = document.createElement("button");
+      boton.textContent = comunidad;
+      boton.onclick = function () {
+        mostrar(comunidad);
+      };
+      contenedor.appendChild(boton);
+    }
 
     // La función: se ejecuta cada vez que pulsas un botón.
     function mostrar(comunidad) {
